@@ -1,0 +1,1402 @@
+-- Recovered source by ZeroVector
+local v4 = game:GetService("Players")
+local v6 = game:GetService("RunService")
+local v9 = game:GetService("UserInputService")
+local v10 = v4.LocalPlayer
+local v13 = workspace.CurrentCamera
+local v14 = game:GetService("HttpService")
+local v17 = game:GetService("ReplicatedStorage")
+local v19 = game:GetService("TweenService")
+local v20 = game:GetService("VirtualUser")
+local v22 = game:GetService("Lighting")
+local v25 = game:GetService("TeleportService")
+local v27 = game:GetService("CollectionService")
+local v30 = loadstring(game:HttpGet("https://raw.githubusercontent.com/lua-string/Library/refs/heads/main/Library"))();
+_G.Win = v30:Window({
+    Name = "RUTHLESS HUB",
+    Icon = "74643671263769",
+    Keybind = "LeftControl",
+})
+_G.Win:Watermark()
+pcall(function()
+    _G.Win:SetKeybind(Enum.KeyCode.LeftControl)
+end)
+_G.Notify = function(v69, v70, v71, v72, v73)
+    local v108 = v30
+    local v123 = v108.Notification
+    local v106 = {Name = v69, Description = tostring(v70), Icon = "check"}
+    local v117 = v73
+    if not v117 then
+        v117 = 3
+    end
+    v106.Duration = v117
+    v123(v108, v106)
+end
+_G.WalkSpeed = 16
+_G.GlitchSpeed = 35
+_G.JumpPower = 50
+_G.FlySpeed = 50
+_G.FlyEnabled = false
+_G.NoclipEnabled = false
+_G.SpeedGlitchEnabled = false
+_G.EasyGlitch = false
+_G.ExtremeFlingEnabled = false
+_G.NamesESP = false
+_G.BoxESP = false
+_G.RoleESP = false
+_G.TracerESP = false
+_G.HighlightEnabled = false
+_G.DistanceESP = false
+_G.GunEspEnabled = false
+_G.XrayEnabled = false
+_G.WeatherRain = false
+_G.RainAmount = 4
+_G.RainSpeed = 150
+_G.WeatherThunder = false
+_G.FlashMin = 3
+_G.FlashMax = 8
+_G.HitboxExpanderEnabled = false
+_G.HitboxExpanderSize = 10
+_G.HitboxExpanderTransparency = 0.7
+_G.SilentAimEnabled = false
+_G.SilentAimOffset = 2.8
+_G.SilentAimPart = "Torso"
+_G.SilentAimPingMult = 1
+_G.AimbotSticky = false
+_G.AimbotPrediction = true
+_G.AimbotVisibleCheck = false
+_G.AimbotScreenCenter = false
+_G.AimbotSmoothness = 1
+_G.AimbotFOV = 250
+_G.AimbotMaxDistance = 400
+_G.AimbotPredictionStrength = 8
+_G.AimbotDrawFOV = false
+_G.AimbotEnabled = false
+_G.AutoPredictionSA = false
+_G.AutoPredictionAim = false
+_G.KnifeAuraEnabled = false
+_G.KnifeAuraRange = 20
+_G.KnifeSilentAimEnabled = false
+_G.GrabKeyEnabled = false
+_G.GrabKey = Enum.KeyCode.G
+_G.AutoGrabEnabled = false
+_G.CharAuraEnabled = false
+_G.CharAuraColor = "Cyan"
+_G.CharAuraTransparency = 0.5
+_G.CharAuraSize = 2
+_G.KorbloxEnabled = false
+_G.HeadlessEnabled = false
+_G.GodmodeEnabled = false
+_G.AntiAfkEnabled = true
+_G.AntiFlingEnabled = false
+_G.AntiTrapEnabled = false
+_G.RoundTimer = false
+_G.SayRoleEnabled = false
+_G.WhitelistEnabled = false
+_G.WhitelistFriends = false
+_G.WhitelistPlayers = {}
+_G.LockMobileButtons = false
+_G.SilentAimSize = 85
+_G.KnifeSize = 85
+_G.GrabGunSize = 85
+_G.AimbotMobileSize = 85
+_G.BombJumpSize = 55
+_G.FlingMurdererSize = 70
+_G.FlingSheriffSize = 70
+_G.NoclipMobileSize = 85
+_G.FlyMobileSize = 85
+_G.SpeedGlitchMobileSize = 85
+_G.WallHopMobileSize = 70
+_G.TimeOfDay = 14
+_G.FogEnabled = false
+_G.FogDensity = 50
+_G.FogColor = "White"
+_G.PermanentAnimation = false
+_G.SelectedAnim = nil
+_G.SilentAimMobile = false
+_G.KnifeMobileEnabled = false
+_G.GrabGunMobile = false
+_G.FlingMurdererMobile = false
+_G.FlingSheriffMobile = false
+_G.AimbotMobile = false
+_G.NoclipMobile = false
+_G.FlyMobile = false
+_G.SpeedGlitchMobile = false
+_G.WallHopMobileEnabled = false
+_G.AntiFlingKeyEnabled = false
+_G.AntiFlingKey = Enum.KeyCode.T
+_G.WallHopKeyEnabled = false
+_G.WallHopKey = Enum.KeyCode.V
+_G.WallHopInProgress = false
+_G.WallHopLastUse = 0
+_G.WallHopCooldown = 0.2
+_G.WallHopRayLength = 4
+_G.WallHopVelocity = 14
+_G.FOV = 70
+_G.CtrlTeleportEnabled = false
+_G._spectateEnabled = false
+_G.TriggerbotEnabled = false
+_G.TriggerbotFOV = 60
+_G.TriggerbotDelay = 0.18
+_G.TriggerbotLastFire = 0
+_G.TriggerbotConn = nil
+_G.TriggerbotVisibleCheck = false
+_G.KnifeHitboxMult = 1
+_G.ShowKnifeHitbox = false
+_G.KnifeHitboxSphere = nil
+_G.KnifeHitboxSphereConn = nil
+_G.KnifeHitboxConns = {}
+_G.KnifeAutoStab = false
+_G.SelectedStabTarget = ""
+_G.SpamFlingEnabled = false
+_G.SpamFlingTarget = ""
+_G.SpamFlingThread = nil
+_G.FlingAllRunning = false
+_G.PerfTextures = false
+_G.PerfParticles = false
+_G.PerfAnimations = false
+_G.PerfLighting = false
+_G.PerfTerrain = false
+_G.PerfStash = {
+    parts = {},
+    fx = {},
+    posts = {},
+    light = nil,
+    terrain = nil,
+}
+_G.HopOnDead = true
+_G.HopMinPlayers = 2
+_G.HopGrace = 15
+_G.HopMonitorThread = nil
+_G.HopLowTime = 0
+_G.KillAllWhenBagFull = false
+_G.FlingMurdererDone = false
+_G.GunDropSound = true
+_G._onyxButtons = {}
+_G.MobileButtonPositions = {
+    SilentAim = UDim2.new(0.85, 0, 0.5, -50),
+    KnifeAim = UDim2.new(0.85, 0, 0.5, -150),
+    GrabGun = UDim2.new(0.85, 0, 0.5, 80),
+    BombJump = UDim2.new(0.12, 0, 0.12, 0),
+    FlingMurderer = UDim2.new(0.5, 0, 0.5, 100),
+    FlingSheriff = UDim2.new(0.5, 0, 0.5, -100),
+    AimbotMobile = UDim2.new(0.85, 0, 0.5, -250),
+    Noclip = UDim2.new(0.15, 0, 0.5, -50),
+    Fly = UDim2.new(0.15, 0, 0.5, -150),
+    SpeedGlitch = UDim2.new(0.15, 0, 0.5, 80),
+    WallHop = UDim2.new(0.85, 0, 0.5, 150),
+}
+_G.DefaultMobilePositions = {}
+for v126, v127 in pairs(_G.MobileButtonPositions) do
+    _G.DefaultMobilePositions[v126] = v127
+end
+_G.BombJump = {
+    Enabled = false,
+    MobileButton = false,
+    Cooldown = 22,
+    JumpPower = 53,
+}
+_G.KrisisFarm = {
+    Enabled = false,
+    Speed = 19,
+    FlyMode = "normal",
+    AutoResetOnFull = true,
+    SafeDistance = 50,
+    ResetCooldown = 3,
+    thread = nil,
+    lastMap = nil,
+    sawCoins = false,
+    currentTarget = nil,
+    targetStartTime = 0,
+    stuckCoin = nil,
+    stuckCheckTime = 0,
+    tween = nil,
+    gyroActive = false,
+    coinFails = {},
+    coinSkips = {},
+    farmClipWas = {},
+    collectedCoins = {},
+}
+local v70212 = _G
+local v72536 = _G
+local v70188 = _G
+local v66614 = _G
+local v70378 = _G
+_G.RoleCache = {}
+v70212.PlayerRoleInfo = {}
+v72536.Roles = {}
+v70188.ESPCache = {}
+v66614.DroppedGuns = {}
+v70378.Conns = {}
+_G.TrackConn = function(v136, v137)
+    _G.Conns[v136] = v137
+end
+_G.KillConn = function(v154)
+    if _G.Conns[v154] then
+        _G.Conns[v154]:Disconnect()
+        _G.Conns[v154] = nil
+    end
+end
+local v199 = "RuthlessHub_Evenesce.json"
+_G.SaveSettings = function()
+    if not not writefile then
+        local v577 = {}
+        for v625, v723 in pairs(_G) do
+            local v513 = type(v723)
+            local v631 = v513 == "string"
+            if not v631 then
+                v631 = v513 == "number"
+            end
+            if not v631 then
+                v631 = v513 == "boolean"
+            end
+            if not v631 then
+                local v515 = v513 == "table"
+                if v515 then
+                    v515 = v625 == "WhitelistPlayers"
+                end
+                if not v515 then
+                    local v548 = v513 == "table"
+                    if v548 then
+                        v548 = v625 == "MobileButtonPositions"
+                    end
+                    if not v548 then
+                        local v545 = v513 == "table"
+                        if v545 then
+                            v545 = v625 == "BombJump"
+                        end
+                        if not v545 then
+                            local v668 = v513 == "table"
+                            if v668 then
+                                v668 = v625 == "KrisisFarm"
+                            end
+                            if not v668 then
+                                local v537 = v513 == "userdata"
+                                if v537 then
+                                    v537 = typeof(v723) == "Color3"
+                                end
+                                if not v537 then
+                                    local v670 = v625 == "SelectedAnim"
+                                    if v670 then
+                                        v670 = v513 == "table"
+                                    end
+                                    if v670 then
+                                        local v671 = {}
+                                        for v226, v593 in pairs(v723) do
+                                            if type(v593) == "string" then
+                                                v671[v226] = v593
+                                            end
+                                        end
+                                        v577[v625] = v671
+                                    end
+                                else
+                                    local v648 = {}
+                                    local v551 = v723.G
+                                    local v598 = v723.B
+                                    v648[1] = v723.R
+                                    v648[2] = v551
+                                    v648[3] = v598
+                                    v577[v625] = v648
+                                end
+                            else
+                                v577.KrisisFarm = {
+                                    Speed = v723.Speed,
+                                    FlyMode = v723.FlyMode,
+                                    AutoResetOnFull = v723.AutoResetOnFull,
+                                    SafeDistance = v723.SafeDistance,
+                                    ResetCooldown = v723.ResetCooldown,
+                                }
+                            end
+                        else
+                            v577.BombJump = {
+                                Enabled = v723.Enabled,
+                                MobileButton = v723.MobileButton,
+                                Cooldown = v723.Cooldown,
+                                JumpPower = v723.JumpPower,
+                            }
+                        end
+                    else
+                        local v568 = {}
+                        for v224, v530 in pairs(v723) do
+                            local v693 = {}
+                            local v674 = v530.X.Offset
+                            local v553 = v530.Y.Scale
+                            local v692 = v530.Y.Offset
+                            v693[1] = v530.X.Scale
+                            v693[2] = v674
+                            v693[3] = v553
+                            v693[4] = v692
+                            v568[v224] = v693
+                        end
+                        v577.MobileButtonPositions = v568
+                    end
+                else
+                    local v599 = {}
+                    for v215 in pairs(v723) do
+                        table.insert(v599, v215)
+                    end
+                    v577.WhitelistPlayers = v599
+                end
+            else
+                v577[v625] = v723
+            end
+        end
+        writefile(v199, v14:JSONEncode(v577))
+        return
+    end
+end
+_G.LoadSettings = function()
+    local v981 = not readfile
+    if not v981 then
+        v981 = not isfile
+    end
+    if not v981 then
+        v981 = not isfile(v199)
+    end
+    if not v981 then
+        local v1093, v1046 = pcall(readfile, v199)
+        if not not v1093 then
+            local v1005, v1129 = pcall(v14.JSONDecode, v14, v1046)
+            if not not v1005 then
+                for v1143, v1113 in pairs(v1129) do
+                    if v1143 ~= "WhitelistPlayers" then
+                        if v1143 ~= "MobileButtonPositions" then
+                            local v1042 = v1143 == "BombJump"
+                            if v1042 then
+                                v1042 = type(v1113) == "table"
+                            end
+                            if not v1042 then
+                                local v1105 = v1143 == "KrisisFarm"
+                                if v1105 then
+                                    v1105 = type(v1113) == "table"
+                                end
+                                if not v1105 then
+                                    if v1143 ~= "SelectedAnim" then
+                                        local v1008 = type(v1113) == "table"
+                                        if v1008 then
+                                            v1008 = #v1113 == 3
+                                        end
+                                        if not v1008 then
+                                            _G[v1143] = v1113
+                                        else
+                                            _G[v1143] = Color3.new(v1113[1], v1113[2], v1113[3])
+                                        end
+                                    else
+                                        _G.SelectedAnim = v1113
+                                    end
+                                else
+                                    for v755, v756 in pairs(v1113) do
+                                        _G.KrisisFarm[v755] = v756
+                                    end
+                                    _G.KrisisFarm.Enabled = false
+                                end
+                            else
+                                for v753, v754 in pairs(v1113) do
+                                    _G.BombJump[v753] = v754
+                                end
+                            end
+                        else
+                            local v1068 = {}
+                            for v751, v1092 in pairs(v1113) do
+                                v1068[v751] = UDim2.new(v1092[1], v1092[2], v1092[3], v1092[4])
+                            end
+                            _G.MobileButtonPositions = v1068
+                        end
+                    else
+                        local v971 = {}
+                        for v742, v743 in ipairs(v1113) do
+                            v971[v743] = true
+                        end
+                        _G.WhitelistPlayers = v971
+                    end
+                end
+                return true
+            end
+            return false
+        end
+        return false
+    end
+    return false
+end
+_G.ResetAllSettings = function()
+    for v1156, v1157 in pairs({
+        WalkSpeed = 16,
+        GlitchSpeed = 35,
+        JumpPower = 50,
+        FlySpeed = 50,
+        FlyEnabled = false,
+        NoclipEnabled = false,
+        SpeedGlitchEnabled = false,
+        EasyGlitch = false,
+        ExtremeFlingEnabled = false,
+        NamesESP = false,
+        BoxESP = false,
+        RoleESP = false,
+        TracerESP = false,
+        HighlightEnabled = false,
+        DistanceESP = false,
+        GunEspEnabled = false,
+        XrayEnabled = false,
+        WeatherRain = false,
+        RainAmount = 4,
+        RainSpeed = 150,
+        WeatherThunder = false,
+        FlashMin = 3,
+        FlashMax = 8,
+        HitboxExpanderEnabled = false,
+        HitboxExpanderSize = 10,
+        HitboxExpanderTransparency = 0.7,
+        SilentAimEnabled = false,
+        SilentAimOffset = 0.4,
+        SilentAimPart = "Head",
+        SilentAimPingMult = 1,
+        AimbotSticky = false,
+        AimbotPrediction = true,
+        AimbotVisibleCheck = false,
+        AimbotScreenCenter = false,
+        AimbotSmoothness = 1,
+        AimbotFOV = 250,
+        AimbotMaxDistance = 400,
+        AimbotPredictionStrength = 8,
+        AimbotDrawFOV = false,
+        AimbotEnabled = false,
+        AutoPredictionSA = false,
+        AutoPredictionAim = false,
+        KnifeAuraEnabled = false,
+        KnifeAuraRange = 20,
+        KnifeSilentAimEnabled = false,
+        GrabKeyEnabled = false,
+        AutoGrabEnabled = false,
+        CharAuraEnabled = false,
+        CharAuraColor = "Cyan",
+        CharAuraTransparency = 0.5,
+        CharAuraSize = 2,
+        KorbloxEnabled = false,
+        HeadlessEnabled = false,
+        GodmodeEnabled = false,
+        AntiAfkEnabled = true,
+        AntiFlingEnabled = false,
+        AntiTrapEnabled = false,
+        RoundTimer = false,
+        SayRoleEnabled = false,
+        WhitelistEnabled = false,
+        WhitelistFriends = false,
+        LockMobileButtons = false,
+        SilentAimSize = 85,
+        KnifeSize = 85,
+        GrabGunSize = 85,
+        AimbotMobileSize = 85,
+        BombJumpSize = 55,
+        FlingMurdererSize = 70,
+        FlingSheriffSize = 70,
+        NoclipMobileSize = 85,
+        FlyMobileSize = 85,
+        SpeedGlitchMobileSize = 85,
+        WallHopMobileSize = 70,
+        SilentAimMobile = false,
+        KnifeMobileEnabled = false,
+        GrabGunMobile = false,
+        FlingMurdererMobile = false,
+        FlingSheriffMobile = false,
+        AimbotMobile = false,
+        NoclipMobile = false,
+        FlyMobile = false,
+        SpeedGlitchMobile = false,
+        WallHopMobileEnabled = false,
+        AntiFlingKeyEnabled = false,
+        WhitelistPlayers = {},
+        WallHopKeyEnabled = false,
+        WallHopKey = Enum.KeyCode.V,
+        PermanentAnimation = false,
+        SelectedAnim = nil,
+        FOV = 70,
+        CtrlTeleportEnabled = false,
+        _spectateEnabled = false,
+        TriggerbotEnabled = false,
+        TriggerbotFOV = 60,
+        TriggerbotDelay = 0.18,
+        TriggerbotVisibleCheck = false,
+        KnifeHitboxMult = 1,
+        ShowKnifeHitbox = false,
+        KnifeAutoStab = false,
+        SelectedStabTarget = "",
+        SpamFlingEnabled = false,
+        SpamFlingTarget = "",
+        PerfTextures = false,
+        PerfParticles = false,
+        PerfAnimations = false,
+        PerfLighting = false,
+        PerfTerrain = false,
+        HopOnDead = true,
+        HopMinPlayers = 2,
+        HopGrace = 15,
+        KillAllWhenBagFull = false,
+        FlingMurdererDone = false,
+        GunDropSound = true,
+    }) do
+        _G[v1156] = v1157
+    end
+    local v2185 = {}
+    for v1159, v1160 in pairs(_G.DefaultMobilePositions) do
+        v2185[v1159] = v1160
+    end
+    _G.MobileButtonPositions = v2185
+    _G.SaveSettings()
+end
+_G.GetPlayerNames = function()
+    local v2472 = {}
+    for v2422, v2462 in ipairs(v4:GetPlayers()) do
+        if v2462 ~= v10 then
+            table.insert(v2472, v2462.Name)
+        end
+    end
+    table.sort(v2472)
+    return v2472
+end
+_G.IsWhitelisted = function(v2487)
+    local v2488 = v2487
+    if not not _G.WhitelistEnabled then
+        if _G.WhitelistFriends then
+            local v2570, v2588 = pcall(function()
+                return v10:IsFriendsWith(v2488.UserId)
+            end)
+            local v2597 = v2570
+            if v2597 then
+                v2597 = v2588
+            end
+            if v2597 then
+                return true
+            end
+        end
+        return _G.WhitelistPlayers[v2488.Name] == true
+    end
+    return false
+end
+_G.IsAlive = function(v2603)
+    for v2614, v2662 in pairs(_G.Roles) do
+        if v2614 == v2603.Name then
+            local v2668 = not v2662.Killed
+            if v2668 then
+                v2668 = not v2662.Dead
+            end
+            return v2668
+        end
+    end
+    return false
+end
+_G.GetMyRole = function()
+    local v2722 = _G.RoleCache[v10.Name]
+    if not v2722 then
+        v2722 = _G.PlayerRoleInfo[v10.Name]
+        if v2722 then
+            v2722 = _G.PlayerRoleInfo[v10.Name].Role
+        end
+    end
+    if not v2722 then
+        v2722 = "Unknown"
+    end
+    return v2722
+end
+_G.FindPlayerByRole = function(v2740)
+    local v2741 = v2740
+    local v2745 = {
+        Murderer = true,
+        Infection = true,
+        Infect = true,
+        Infected = true,
+        Zombie = true,
+        Killer = true,
+    }
+    local v2747 = v2745[v2741]
+    local v2973 = function(v2748)
+        if v2748 ~= v2741 then
+            local v2768 = v2747
+            if v2768 then
+                v2768 = v2745[v2748]
+            end
+            if not v2768 then
+                return false
+            end
+            return true
+        end
+        return true
+    end
+    for v2782, v2958 in pairs(_G.Roles) do
+        local v2978 = type(v2958) == "table"
+        if v2978 then
+            v2978 = v2958.Role
+        end
+        if not v2978 then
+            v2978 = v2958
+        end
+        if v2973(v2978) then
+            local v3001 = v4:FindFirstChild(v2782)
+            local v2960 = v3001
+            if v2960 then
+                v2960 = v3001 ~= v10
+            end
+            if v2960 then
+                return v3001
+            end
+        end
+    end
+    for v2784, v2785 in pairs(_G.RoleCache) do
+        if v2973(v2785) then
+            local v2993 = v4:FindFirstChild(v2784)
+            local v3045 = v2993
+            if v3045 then
+                v3045 = v2993 ~= v10
+            end
+            if v3045 then
+                return v2993
+            end
+        end
+    end
+    if v2747 then
+        for v2786, v2986 in ipairs(v4:GetPlayers()) do
+            local v3038 = v2986 ~= v10
+            if v3038 then
+                v3038 = v2986.Character
+            end
+            if v3038 then
+                local v2928 = v2986:FindFirstChild("Backpack")
+                local v2996 = v2986.Character:FindFirstChild("Knife")
+                if not v2996 then
+                    v2996 = v2928
+                    if v2996 then
+                        v2996 = v2928:FindFirstChild("Knife")
+                    end
+                end
+                if v2996 then
+                    return v2986
+                end
+            end
+        end
+    end
+end
+local v67356 = _G
+local v70291 = _G
+_G.FadeRemote = nil
+v67356.PlayEmoteRemote = nil
+v70291.GetTimerRemote = nil
+pcall(function()
+    _G.FadeRemote = v17:WaitForChild("Remotes"):WaitForChild("Gameplay"):WaitForChild("Fade")
+end)
+local function v3121()
+    local v3260 = _G.PlayEmoteRemote
+    if v3260 then
+        v3260 = _G.PlayEmoteRemote.Parent
+    end
+    if not v3260 then
+        local v3272 = v17:FindFirstChild("Remotes")
+        if not not v3272 then
+            for v3141, v3142 in ipairs({
+                {"Misc", "PlayEmote"},
+                {"Gameplay", "PlayEmote"},
+                {"Misc", "Emote"},
+                {"Gameplay", "Emote"},
+            }) do
+                local v3304 = v3272
+                local v3325 = true
+                for v3138, v3139 in ipairs(v3142) do
+                    v3304 = v3304:FindFirstChild(v3139)
+                    if not v3304 then
+                        v3325 = false
+                        break
+                    end
+                end
+                local v3248 = v3325
+                if v3248 then
+                    v3248 = v3304
+                end
+                if v3248 then
+                    _G.PlayEmoteRemote = v3304
+                    return v3304
+                end
+            end
+            return nil
+        end
+        return nil
+    end
+    return _G.PlayEmoteRemote
+end
+pcall(v3121)
+pcall(function()
+    _G.GetTimerRemote = v17:WaitForChild("Remotes"):WaitForChild("Extras"):WaitForChild("GetTimer", 5)
+end)
+_G.HopRandom = function()
+    local v3640, v3649 = pcall(function()
+        return v14:JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100"))
+    end)
+    local v3717 = not v3640
+    if not v3717 then
+        v3717 = not v3649
+    end
+    if not v3717 then
+        v3717 = not v3649.data
+    end
+    if not v3717 then
+        local v3701 = {}
+        for v3501, v3654 in ipairs(v3649.data) do
+            local v3687 = v3654.playing < v3654.maxPlayers
+            if v3687 then
+                v3687 = v3654.id ~= game.JobId
+            end
+            if v3687 then
+                table.insert(v3701, v3654)
+            end
+        end
+        if #v3701 ~= 0 then
+            local v3645 = v3701[math.random(1, #v3701)]
+            _G.Notify("Server", "Joining random server...", "Info", nil, 2)
+            v25:TeleportToPlaceInstance(game.PlaceId, v3645.id, v10)
+            return
+        end
+        return _G.Notify("Server", "No available servers", "Error", nil, 2)
+    end
+    return _G.Notify("Server", "Failed to fetch servers", "Error", nil, 2)
+end
+_G.JoinSmallest = function()
+    local v3954, v4017 = pcall(function()
+        return v14:JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100"))
+    end)
+    local v3978 = not v3954
+    if not v3978 then
+        v3978 = not v4017
+    end
+    if not v3978 then
+        v3978 = not v4017.data
+    end
+    if not v3978 then
+        local v4031
+        local v3982 = math.huge
+        for v3812, v3932 in ipairs(v4017.data) do
+            local v4019 = v3932.playing < v3932.maxPlayers
+            if v4019 then
+                v4019 = v3932.id ~= game.JobId
+            end
+            if v4019 then
+                v4019 = v3932.playing < v3982
+            end
+            if v4019 then
+                v4031 = v3932
+                v3982 = v3932.playing
+            end
+        end
+        if not v4031 then
+            _G.Notify("Server", "No small server found", "Error", nil, 2)
+        else
+            _G.Notify("Server", "Joining smallest server (" .. v3982 .. " players)", "Info", nil, 2)
+            v25:TeleportToPlaceInstance(game.PlaceId, v4031.id, v10)
+        end
+        return
+    end
+    return _G.Notify("Server", "Failed to fetch servers", "Error", nil, 2)
+end
+local v4032
+local v4033
+local v4034
+local v4035
+_G.ToggleRoundTimer = function(v4036)
+    _G.RoundTimer = v4036
+    if not not v4036 then
+        if not v4032 then
+            local v4928 = Instance.new("ScreenGui")
+            v4032 = v4928
+            v4032.Name = "RuthlessRoundTimer"
+            v4032.ResetOnSpawn = false
+            v4032.IgnoreGuiInset = true
+            v4032.DisplayOrder = 999
+            if not pcall(function()
+                v4032.Parent = game:GetService("CoreGui")
+            end) then
+                v4032.Parent = v10.PlayerGui
+            end
+            local v4918 = Instance.new("TextLabel")
+            v4033 = v4918
+            v4033.Size = UDim2.new(0, 240, 0, 40)
+            v4033.Position = UDim2.new(0.5, -120, 0, 12)
+            v4033.BackgroundTransparency = 1
+            v4033.BorderSizePixel = 0
+            v4033.Font = Enum.Font.GothamBold
+            v4033.Text = "Round Time: --:--"
+            v4033.TextColor3 = Color3.fromRGB(255, 255, 255)
+            v4033.TextSize = 24
+            v4033.TextStrokeTransparency = 0
+            v4033.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+            v4033.Parent = v4032
+        end
+        v4032.Enabled = true
+        local v5101 = v17:FindFirstChild("Remotes")
+        local v4990 = v5101
+        if v4990 then
+            v4990 = v5101:FindFirstChild("Extras")
+        end
+        local v5104 = v5101
+        if v5104 then
+            v5104 = v5101:FindFirstChild("Gameplay")
+        end
+        local v4889 = function(v4071, v4072)
+            if not not v4071 then
+                for v4081, v4082 in ipairs(v4072) do
+                    local v4135 = v4071:FindFirstChild(v4082)
+                    if v4135 then
+                        return v4135
+                    end
+                end
+                return
+            end
+            return nil
+        end
+        local v5029 = v5104
+        if v5029 then
+            v5029 = v4889(v5104, {"GetTimer", "GetRoundTimer", "GetTime"})
+        end
+        if not v5029 then
+            v5029 = v4990
+            if v5029 then
+                v5029 = v4889(v4990, {"GetTimer", "GetRoundTimer", "GetTime"})
+            end
+        end
+        if not v5029 then
+            v5029 = v5101
+            if v5029 then
+                v5029 = v4889(v5101, {"GetTimer", "GetRoundTimer", "GetTime"})
+            end
+        end
+        local v4139 = v5029
+        local v4893 = v5104
+        if v4893 then
+            v4893 = v4889(v5104, {
+                "TimerUpdate",
+                "UpdateTimer",
+                "RoundTime",
+                "TimeUpdate",
+                "Timer",
+            })
+        end
+        if not v4893 then
+            v4893 = v4990
+            if v4893 then
+                v4893 = v4889(v4990, {
+                    "TimerUpdate",
+                    "UpdateTimer",
+                    "RoundTime",
+                    "TimeUpdate",
+                    "Timer",
+                })
+            end
+        end
+        if not v4893 then
+            v4893 = v5101
+            if v4893 then
+                v4893 = v4889(v5101, {
+                    "TimerUpdate",
+                    "UpdateTimer",
+                    "RoundTime",
+                    "TimeUpdate",
+                    "Timer",
+                })
+            end
+        end
+        local v5082 = v4893
+        if v5082 then
+            v5082 = v4893:IsA("RemoteEvent")
+        end
+        if v5082 then
+            v4893.OnClientEvent:Connect(function(v4143)
+                if type(v4143) == "number" then
+                    v4035 = v4143
+                end
+            end)
+        end
+        local function v4162(v4163)
+            if type(v4163) ~= "number" then
+                if type(v4163) == "string" then
+                    local v4235, v4277 = v4163:match("^(%d+):(%d+)$")
+                    if v4235 then
+                        return tonumber(v4235) * 60 + tonumber(v4277)
+                    end
+                    local v4269 = tonumber(v4163)
+                    if v4269 then
+                        return v4269
+                    end
+                end
+                if type(v4163) ~= "table" then
+                    return nil
+                end
+                local v4236 = v4163.Time
+                if not v4236 then
+                    v4236 = v4163.time
+                end
+                if not v4236 then
+                    v4236 = v4163.Value
+                end
+                if not v4236 then
+                    v4236 = v4163.value
+                end
+                if not v4236 then
+                    v4236 = v4163.TimeLeft
+                end
+                if not v4236 then
+                    v4236 = v4163.Seconds
+                end
+                return v4162(v4236)
+            end
+            return v4163
+        end
+        if v4034 then
+            task.cancel(v4034)
+        end
+        local v5020 = task.spawn(function()
+            while _G.RoundTimer do
+                local v4293 = v4035
+                local v4481 = v4293 == nil
+                if v4481 then
+                    v4481 = v4139
+                end
+                if v4481 then
+                    pcall(function()
+                        local v4322 = v4162(v4139:InvokeServer())
+                        v4293 = v4322
+                    end)
+                end
+                if v4293 == nil then
+                    for v4331, v4502 in ipairs({"Time", "RoundTime", "TimeLeft", "Timer", "GameTime"}) do
+                        local v4503 = v10:GetAttribute(v4502)
+                        if not v4503 then
+                            v4503 = workspace:GetAttribute(v4502)
+                        end
+                        local v4484 = v4162(v4503)
+                        if v4484 then
+                            v4293 = v4484
+                            break
+                        end
+                    end
+                end
+                local v4535 = type(v4293) == "number"
+                if v4535 then
+                    v4535 = v4293 >= 0
+                end
+                if not v4535 then
+                    v4033.Text = "Round Time: --:--"
+                    v4033.TextColor3 = Color3.fromRGB(200, 200, 200)
+                else
+                    local v4493 = math.floor(v4293 / 60)
+                    local v4471 = math.floor(v4293 % 60)
+                    v4033.Text = string.format("Round Time: %02d:%02d", v4493, v4471)
+                    local v4541 = v4033
+                    local v4515 = v4293 <= 30
+                    if v4515 then
+                        v4515 = Color3.fromRGB(255, 80, 80)
+                    end
+                    if not v4515 then
+                        v4515 = v4293 <= 60
+                        if v4515 then
+                            v4515 = Color3.fromRGB(255, 200, 60)
+                        end
+                    end
+                    if not v4515 then
+                        v4515 = Color3.fromRGB(255, 255, 255)
+                    end
+                    v4541.TextColor3 = v4515
+                end
+                task.wait(0.5)
+            end
+        end)
+        v4034 = v5020
+        return
+    end
+    if v4032 then
+        v4032.Enabled = false
+    end
+    if v4034 then
+        task.cancel(v4034)
+        v4034 = nil
+    end
+end
+local v72611 = function()
+    local v5225, v5216 = pcall(function()
+        if not gethui then
+            return nil
+        end
+        return gethui()
+    end)
+    local v5212 = v5225
+    if v5212 then
+        v5212 = v5216
+    end
+    if not v5212 then
+        local v5227, v5210 = pcall(function()
+            return game:GetService("CoreGui")
+        end)
+        local v5219 = v5227
+        if v5219 then
+            v5219 = v5210
+        end
+        if not v5219 then
+            return v10:WaitForChild("PlayerGui")
+        end
+        return v5210
+    end
+    return v5216
+end
+local v5228 = Instance.new("ScreenGui")
+v5228.Name = "RuthlessESP"
+v5228.ResetOnSpawn = false
+v5228.IgnoreGuiInset = true
+v5228.DisplayOrder = 50
+local v68116 = v5228
+v68116.Parent = v72611()
+local v5229 = Instance.new("Frame")
+v5229.Name = "FOVCircle"
+v5229.BackgroundTransparency = 1
+v5229.BorderSizePixel = 0
+local v68882 = v5229
+v68882.AnchorPoint = Vector2.new(0.5, 0.5)
+v5229.Visible = false
+v5229.Parent = v5228
+Instance.new("UICorner", v5229).CornerRadius = UDim.new(1, 0)
+local v72565 = Instance.new("UIStroke")
+v72565.Color = Color3.fromRGB(255, 255, 255)
+v72565.Thickness = 1
+v72565.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+v72565.Parent = v5229
+local v5230 = tick()
+v6.RenderStepped:Connect(function()
+    local v5301 = 0.35 + math.sin((tick() - v5230) * 2.5) * 0.1
+    for v5241, v5327 in pairs(_G.ESPCache) do
+        local v5330 = v5327.FillFrame
+        if v5330 then
+            v5330 = v5327.FillFrame.Visible
+        end
+        if v5330 then
+            v5327.FillFrame.BackgroundTransparency = v5301
+        end
+    end
+end)
+_G.GetESP = function(v5331)
+    if not _G.ESPCache[v5331] then
+        local v5696 = Instance.new("Frame")
+        v5696.Name = v5331.Name .. "_ESP"
+        v5696.BackgroundTransparency = 1
+        v5696.BorderSizePixel = 0
+        v5696.ClipsDescendants = false
+        v5696.Size = UDim2.fromScale(1, 1)
+        v5696.Parent = v5228
+        local v5719 = Instance.new("Frame")
+        v5719.Name = "Fill"
+        v5719.BackgroundColor3 = Color3.fromRGB(3, 25, 98)
+        v5719.BackgroundTransparency = 0.35
+        v5719.BorderSizePixel = 0
+        v5719.Visible = false
+        v5719.ZIndex = 1
+        v5719.Parent = v5696
+        local v5842 = {}
+        for v5920 = 1, 8 do
+            local v5654 = Instance.new("Frame")
+            v5654.Name = "Corner" .. v5920
+            v5654.BackgroundColor3 = Color3.new(1, 1, 1)
+            v5654.BorderSizePixel = 0
+            v5654.Visible = false
+            v5654.Parent = v5696
+            v5842[v5920] = v5654
+        end
+        local v5705 = Instance.new("Frame")
+        v5705.Name = "Tracer"
+        v5705.AnchorPoint = Vector2.new(0.5, 0.5)
+        v5705.BackgroundColor3 = Color3.new(1, 1, 1)
+        v5705.BorderSizePixel = 0
+        v5705.Visible = false
+        v5705.Parent = v5696
+        local v5911 = Instance.new("TextLabel")
+        v5911.Name = "Label"
+        v5911.BackgroundTransparency = 1
+        v5911.Font = Enum.Font.Roboto
+        v5911.TextSize = 14
+        v5911.TextXAlignment = Enum.TextXAlignment.Center
+        v5911.TextColor3 = Color3.new(1, 1, 1)
+        v5911.TextStrokeTransparency = 0
+        v5911.TextStrokeColor3 = Color3.new(0, 0, 0)
+        v5911.AnchorPoint = Vector2.new(0.5, 0)
+        v5911.Text = ""
+        v5911.Visible = false
+        v5911.Parent = v5696
+        _G.ESPCache[v5331] = {
+            Container = v5696,
+            FillFrame = v5719,
+            Corners = v5842,
+            Tracer = v5705,
+            Text = v5911,
+        }
+        return _G.ESPCache[v5331]
+    end
+    return _G.ESPCache[v5331]
+end
+v4.PlayerRemoving:Connect(function(v5941)
+    local v5942 = v5941
+    if _G.ESPCache[v5942] then
+        pcall(function()
+            if _G.ESPCache[v5942].Container then
+                _G.ESPCache[v5942].Container:Destroy()
+            end
+        end)
+        _G.ESPCache[v5942] = nil
+    end
+end)
+_G.UpdateESP = function()
+    local v7851 = v10.Character
+    if not not v7851 then
+        local v7377 = v7851:FindFirstChild("HumanoidRootPart")
+        if not not v7377 then
+            local v7374 = workspace.CurrentCamera
+            if not not v7374 then
+                local v7515
+                local v7453
+                local v7111
+                for v7088, v7718 in pairs(_G.Roles) do
+                    local v7709 = v7718.Role
+                    if not v7709 then
+                        v7709 = v7718
+                    end
+                    if v7709 ~= "Murderer" then
+                        if v7709 ~= "Sheriff" then
+                            if v7709 == "Hero" then
+                                v7111 = v7088
+                            end
+                        else
+                            v7453 = v7088
+                        end
+                    else
+                        v7515 = v7088
+                    end
+                end
+                for v6138, v7650 in ipairs(v4:GetPlayers()) do
+                    if v7650 ~= v10 then
+                        local v6036 = _G.ESPCache[v7650]
+                        local v7913 = v7650.Character
+                        local v7662 = v7913
+                        if v7662 then
+                            v7662 = v7913:FindFirstChildOfClass("Humanoid")
+                        end
+                        local v7276 = function()
+                            if not not v6036 then
+                                v6036.FillFrame.Visible = false
+                                for v6047 = 1, 8 do
+                                    v6036.Corners[v6047].Visible = false
+                                end
+                                v6036.Tracer.Visible = false
+                                v6036.Text.Visible = false
+                                return
+                            end
+                        end
+                        local v7821 = not v7913
+                        if not v7821 then
+                            v7821 = not v7662
+                        end
+                        if not v7821 then
+                            v7821 = v7662.Health <= 0
+                        end
+                        if not v7821 then
+                            v7821 = not v7913:FindFirstChild("Head")
+                        end
+                        if not v7821 then
+                            v7821 = not v7913:FindFirstChild("HumanoidRootPart")
+                        end
+                        if not v7821 then
+                            local v7215 = v7913.Head
+                            local v7335 = v7913.HumanoidRootPart
+                            local v7903 = v7335.Position - Vector3.new(0, 3, 0)
+                            local v7431 = Color3.fromRGB(0, 225, 0)
+                            local v7761 = "INNOCENT"
+                            local v7292 = v7650.Name == v7515
+                            if v7292 then
+                                v7292 = _G.IsAlive(v7650)
+                            end
+                            if not v7292 then
+                                local v7126 = v7650.Name == v7453
+                                if v7126 then
+                                    v7126 = _G.IsAlive(v7650)
+                                end
+                                if not v7126 then
+                                    local v7311 = v7650.Name == v7111
+                                    if v7311 then
+                                        v7311 = _G.IsAlive(v7650)
+                                    end
+                                    if v7311 then
+                                        v7431 = Color3.fromRGB(255, 250, 0)
+                                        v7761 = "HERO"
+                                    end
+                                else
+                                    v7431 = Color3.fromRGB(0, 0, 225)
+                                    v7761 = "SHERIFF"
+                                end
+                            else
+                                v7431 = Color3.fromRGB(225, 0, 0)
+                                v7761 = "MURDERER"
+                            end
+                            if not _G.HighlightEnabled then
+                                local v7289 = v7913:FindFirstChild("Highlight")
+                                if v7289 then
+                                    v7289.Enabled = false
+                                end
+                            else
+                                local v7244 = v7913:FindFirstChild("Highlight")
+                                if not v7244 then
+                                    v7244 = Instance.new("Highlight")
+                                    v7244.Name = "Highlight"
+                                    v7244.Parent = v7913
+                                end
+                                v7244.FillColor = v7431
+                                v7244.FillTransparency = 0.5
+                                v7244.OutlineColor = Color3.fromRGB(255, 255, 255)
+                                v7244.OutlineTransparency = 0.3
+                                v7244.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+                                v7244.Enabled = true
+                            end
+                            local v7571 = v7374:WorldToViewportPoint(v7215.Position + Vector3.new(0, 0.5, 0))
+                            local v7181 = v7374:WorldToViewportPoint(v7903)
+                            local v7358 = v7571.Z > 0
+                            if v7358 then
+                                v7358 = v7181.Z > 0
+                            end
+                            if not v7358 then
+                                v7276()
+                            else
+                                if not v6036 then
+                                    local v7139 = _G.GetESP(v7650)
+                                    v6036 = v7139
+                                end
+                                local v7400 = math.abs(v7181.Y - v7571.Y)
+                                local v7393 = v7400 * 0.6
+                                local v7218 = v7400 > 0
+                                if v7218 then
+                                    v7218 = v7400 < 5000
+                                end
+                                if v7218 then
+                                    v7218 = v7393 > 0
+                                end
+                                if v7218 then
+                                    v7218 = v7393 < 5000
+                                end
+                                if not v7218 then
+                                    v7276()
+                                else
+                                    local v7907 = v7571.X - v7393 / 2
+                                    local v7773 = v7571.Y
+                                    if not _G.BoxESP then
+                                        v6036.FillFrame.Visible = false
+                                        for v6137 = 1, 8 do
+                                            v6036.Corners[v6137].Visible = false
+                                        end
+                                    else
+                                        v6036.FillFrame.Position = UDim2.fromOffset(math.floor(v7907), math.floor(v7773))
+                                        v6036.FillFrame.Size = UDim2.fromOffset(math.floor(v7393), math.floor(v7400))
+                                        v6036.FillFrame.Visible = true
+                                        local v7546 = v7393 * 0.25
+                                        local v7223 = 2
+                                        local v7387 = v6036.Corners
+                                        v7387[1].Position = UDim2.fromOffset(v7907, v7773)
+                                        v7387[1].Size = UDim2.fromOffset(v7546, v7223)
+                                        v7387[2].Position = UDim2.fromOffset(v7907, v7773)
+                                        v7387[2].Size = UDim2.fromOffset(v7223, v7546)
+                                        v7387[3].Position = UDim2.fromOffset(v7907 + v7393 - v7546, v7773)
+                                        v7387[3].Size = UDim2.fromOffset(v7546, v7223)
+                                        v7387[4].Position = UDim2.fromOffset(v7907 + v7393 - v7223, v7773)
+                                        v7387[4].Size = UDim2.fromOffset(v7223, v7546)
+                                        v7387[5].Position = UDim2.fromOffset(v7907, v7773 + v7400 - v7223)
+                                        v7387[5].Size = UDim2.fromOffset(v7546, v7223)
+                                        v7387[6].Position = UDim2.fromOffset(v7907, v7773 + v7400 - v7546)
+                                        v7387[6].Size = UDim2.fromOffset(v7223, v7546)
+                                        v7387[7].Position = UDim2.fromOffset(v7907 + v7393 - v7546, v7773 + v7400 - v7223)
+                                        v7387[7].Size = UDim2.fromOffset(v7546, v7223)
+                                        v7387[8].Position = UDim2.fromOffset(v7907 + v7393 - v7223, v7773 + v7400 - v7546)
+                                        v7387[8].Size = UDim2.fromOffset(v7223, v7546)
+                                        for v7710 = 1, 8 do
+                                            v7387[v7710].BackgroundColor3 = Color3.new(1, 1, 1)
+                                            v7387[v7710].Visible = true
+                                        end
+                                    end
+                                    if not _G.TracerESP then
+                                        v6036.Tracer.Visible = false
+                                    else
+                                        local v7275 = v7374.ViewportSize.X / 2
+                                        local v7866 = v7374.ViewportSize.Y
+                                        local v7460 = v7571.X - v7275
+                                        local v7680 = v7571.Y - v7866
+                                        local v7637 = math.sqrt(v7460 * v7460 + v7680 * v7680)
+                                        v6036.Tracer.Position = UDim2.fromOffset((v7275 + v7571.X) / 2, (v7866 + v7571.Y) / 2)
+                                        v6036.Tracer.Size = UDim2.fromOffset(v7637, 1)
+                                        v6036.Tracer.Rotation = math.deg(math.atan2(v7680, v7460))
+                                        v6036.Tracer.BackgroundColor3 = v7431
+                                        v6036.Tracer.Visible = true
+                                    end
+                                    local v7504 = _G.NamesESP
+                                    if not v7504 then
+                                        v7504 = _G.RoleESP
+                                    end
+                                    if not v7504 then
+                                        v7504 = _G.DistanceESP
+                                    end
+                                    if not v7504 then
+                                        v6036.Text.Visible = false
+                                    else
+                                        local v7209 = {}
+                                        if _G.NamesESP then
+                                            table.insert(v7209, v7650.Name)
+                                        end
+                                        if _G.RoleESP then
+                                            table.insert(v7209, "[" .. v7761 .. "]")
+                                        end
+                                        if _G.DistanceESP then
+                                            table.insert(v7209, "[" .. math.floor((v7377.Position - v7335.Position).Magnitude) .. "]")
+                                        end
+                                        v6036.Text.Position = UDim2.fromOffset(v7907 + v7393 / 2, v7773 - 18)
+                                        v6036.Text.Size = UDim2.fromOffset(240, 16)
+                                        v6036.Text.Text = table.concat(v7209, " ")
+                                        v6036.Text.TextColor3 = v7431
+                                        v6036.Text.Visible = true
+                                    end
+                                end
+                            end
+                        else
+                            v7276()
+                            local v7640 = v7913
+                            if v7640 then
+                                v7640 = v7913:FindFirstChild("Highlight")
+                            end
+                            if v7640 then
+                                v7640.Enabled = false
+                            end
+                        end
+                    end
+                end
+                return
+            end
+            return
+        end
+        return
+    end
+end
+v6.RenderStepped:Connect(function()
+    pcall(_G.UpdateESP)
+end)
+task.spawn(function()
+    while true do
+        task.wait(1)
+        pcall(function()
+            local v8186, v8174 = pcall(function()
+                return v17:FindFirstChild("GetPlayerData", true):InvokeServer()
+            end)
+            local v8286 = v8186
+            if v8286 then
+                v8286 = v8174
+            end
+            if v8286 then
+                v8286 = next(v8174)
+            end
+            if not v8286 then
+                for v8023, v8172 in ipairs(v4:GetPlayers()) do
+                    local v8187 = v8172.Character
+  
+... (281 KB left)
